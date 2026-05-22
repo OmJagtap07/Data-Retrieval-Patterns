@@ -2,11 +2,13 @@ import { getProducts, getProductById } from './product.service.js';
 
 export async function listProducts(req, res) {
   try {
-    // ❌ Raw query params passed directly, no validation
     const products = await getProducts(req.query);
     res.json(products);
   } catch (err) {
     console.error(err);
+    if (err.statusCode === 400) {
+      return res.status(400).json({ error: err.message });
+    }
     res.status(500).json({ error: 'Internal Server Error' });
   }
 }
